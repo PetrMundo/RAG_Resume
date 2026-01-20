@@ -1,36 +1,26 @@
-# Retrievel Augmented Generation (RAG) For Resume and Work Portfolio Analysis
+# Retrievel Augmented Generation (RAG) For Résumé Analysis
 
-This project is aimed at creating a Retrieval Augmented (RAG) pipeline to enable users to ask questions from my Resume and Work Portfolio. The user can ask any question about my career - work experience, projects, academics, accomplishments, skills and more. 
+This project creates RAG responses to questions related to my work experience and information from my resume.
 
-In the attached notebook, we will follow three approaches to implement Retrieval Augmented Generation (RAG):
-1. Basic RAG Pipeline:
-    - Basic Indexing of Documents using LlamaIndex.
-    - Querying from the Created Index.
-  
-![alt text](https://github.com/faizankhan29/RAG-For-Resume-and-Work-Portfolio-Analysis/blob/main/images/basic_1.png?raw=true)
+The high-level steps are as follows:
 
+1. Combine resumes for RAG system
+- Any number of resume documents can be added for RAG to use as reference. I have added 2 documents here: mechanical and ML/AI geared resumes to reflect two major branches in my tree of skills.
+- The sources can be of varying formats, all of which are processed and converted into raw text
 
-Source:https://learn.deeplearning.ai/building-evaluating-advanced-rag/lesson/2/advanced-rag-pipeline
+2. Create and configure RAG system
+- I chose Google's Gemini for this project because the API is free for me to use as of right now. The API key is stored locally
+- Create a file called "local_variables.py" and store the given API key there
 
+3. Ask questions and receive answers
+- The questions should be stored in eval_questions.txt and delimited by new lines
+- The RAG system is configured to read chunks of the resume one by one and look for highest relevance to the question
+- It needs the function in utils.py to view and parse those chunks
+- The responses are compiled and 
 
-
-2. Advanced RAG Pipeline - Sentence Window Retrieval:
-    - Creating Sentence Window Based Index (Breaks down documents into smaller chunks like sentences).
-    - Querying most relevant chunks along with surrounding context.
-
-![alt text](https://github.com/faizankhan29/RAG-For-Resume-and-Work-Portfolio-Analysis/blob/main/images/sentence_window_1.png?raw=true)
-
-Source: https://learn.deeplearning.ai/building-evaluating-advanced-rag/lesson/2/advanced-rag-pipeline
-
-![alt text](https://github.com/faizankhan29/RAG-For-Resume-and-Work-Portfolio-Analysis/blob/main/images/sentence_window_2.png?raw=true)
-
-
-Source: https://learn.deeplearning.ai/building-evaluating-advanced-rag/lesson/2/advanced-rag-pipeline
-
-3. Advanced RAG Pipeline - Auto-merging retrieval:
-    - Creating Automerging Retrieval Based Index.
-    - Querying using auto-merging retrieval which merges information from multiple sources or segments of text to create a more comprehensive and contextually relevant response to a query.
-  
-![alt text](https://github.com/faizankhan29/RAG-For-Resume-and-Work-Portfolio-Analysis/blob/main/images/am_retrieval.png?raw=true)
-
-Source: https://learn.deeplearning.ai/building-evaluating-advanced-rag/lesson/2/advanced-rag-pipeline
+4. Evaluate accuracy of the answers
+- Evaluating the following criteria:
+    - Faithfulness: Does the response come from the context?
+    - Relevancy: Does the response answer the question?
+    - Context Precision: Is the context related to the question?
+This uses OpenAI's model by default, so I'm looking to see if Gemini can be used for the same purpose
