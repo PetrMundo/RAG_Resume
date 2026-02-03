@@ -1,6 +1,9 @@
-# Retrievel Augmented Generation (RAG) For Résumé Analysis
+## Retrieval Augmented Generation (RAG) For Resume Analysis
 
-This project creates RAG responses to questions related to my work experience and information from my resume.
+# Synopsis
+RAG, or retrieval augmented generation, is a way to factually anchor large language models like ChatGPT and Gemini.
+Large language models (LLMs) can remember facts like two plus two equalling four and what the capital of France is because they have read text saying these things over and over. However, facts like the GDP of the United States in 1983 or the current Minister of Finance of Maharashtra in India are less discussed and therefore the LLMs are at greater risk of hallucinating information if asked these questions. This is the main issue with which RAG helps LLMs: when they have scant information about a subject. RAG gives the LLM context in which to deliver its generated answer.
+In this project, we take an LLM and give it the context of my personal resume and work portfolio. If we are successful, the LLM should be able to answer facts relevant to my work history, education, skillsets, and projects with high fidelity as though it were a biographer or - if we took it one step further - to impersonate me and respond to questions that might be posed in an interview.
 
 The high-level steps are as follows:
 
